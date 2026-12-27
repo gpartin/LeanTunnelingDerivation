@@ -14,6 +14,17 @@ still open.
 
 See [the derivation](DERIVATION.md) and [the red-team review](RED_TEAM.md).
 
+## Research preprint
+
+[Finite-Strip Transmission and a Static Barrier Obstruction from a Two-Field C19 Lattice Action](paper/C19Tunneling-paper.pdf), Greg D. Partin (December 27, 2026; version 1.0).
+
+- [Published version DOI: 10.5281/zenodo.25693843](https://doi.org/10.5281/zenodo.25693843) and [stable concept DOI](https://doi.org/10.5281/zenodo.25693842)
+- [Manuscript and citation information](paper/README.md)
+- [Accepted LeanPool PR #1665](https://github.com/LeanPool/lean-pool/pull/1665) and [verified project card](https://github.com/LeanPool/lean-pool/blob/b3398b64a8042b00b918d91b5af19e2435284a25/LeanPool/projects/c19-tunneling.yaml)
+- [Exact accepted owner proof snapshot](https://github.com/gpartin/LeanTunnelingDerivation/tree/f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826)
+
+The manuscript is CC BY-NC-ND 4.0; Lean code remains MIT. Cite the exact source commit or versioned paper DOI used.
+
 ## Verify
 
 ```sh
