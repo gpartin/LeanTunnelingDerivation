@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\hypersetup{pdftitle={Finite-Strip Transmission and a Static Barrier Obstruction from a Two-Field C19 Lattice Action},pdfauthor={Greg D. Partin},pdfkeywords={Lean 4; lattice field theory; discrete scattering; transfer matrices; tunneling}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{Finite-Strip Transmission and a Static Barrier Obstruction from a Two-Field C19 Lattice Action}
+\author{Greg D. Partin\\Emergent Physics Lab\\\href{https://orcid.org/0009-0004-0327-6528}{ORCID: 0009-0004-0327-6528}}
+\date{December 27, 2026 \quad Version 1.0}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+A finite discrete strip with real scalar coefficients and identical propagating exterior leads admits nonzero transmission measured by its conserved oriented current. An exact transmission formula gives two-sided exponential width bounds in the evanescent rectangular case and an upper bound for a nonuniform strip. In a two-field C19 lattice model, the corresponding scalar row is derived from the planar reduction of a fixed action; the first reciprocal regulator response is quadratic in matter amplitude, with an exact cubic matter remainder. Separate live homogeneous backgrounds support propagating and evanescent bands at a common matter frequency. But the full nonlinear reciprocal equations constrain static barriers: matching a constructed homogeneous populated outgoing harmonic solution on two adjacent planes forces a globally nonvanishing static axial regulator to be homogeneous everywhere. These results, verified in Lean 4 and accepted into LeanPool, establish conditional discrete scattering and a sharp obstruction, not transmission through a freely evolving coupled barrier history. No continuum tunneling limit, detector statistics, or empirical validation is asserted.
+\end{abstract}
+
+\section{Declared action and planar reduction}
+Let $\Psi_x,\chi_x\in\C^3$ for $x\in\Z^3$. The C19 stencil comprises the center and six face offsets of weight 2 and twelve edge offsets of weight 1. The center is not a bond. Write $\rho_\Psi=\norm{\Psi_x}^2$, $\rho_\chi=\norm{\chi_x}^2$, and $W_x=\chi_x\times\Psi_x$. The unchanged V40.5 action (also named FlatV37) has equal kinetic weights, $\chi_0=\kappa=19$ and $B=1$. Its kinetic energy is $\tfrac12\sum_x(\norm{\dot\Psi_x}^2+\norm{\dot\chi_x}^2)$ and its potential is
+\begin{align*}
+U={}&\sum_x\left[\frac{(\rho_\chi-361)^6}{4\,19^8}+\frac{\rho_\chi\rho_\Psi}{2}+\frac{\rho_\Psi^2}{4}\right]\\
+&+\sum_{x,d}w_d\left[\frac{\norm{W_x-W_{x+d}}^2}{2\cdot361}+\frac{\norm{\chi_x-\chi_{x+d}}^2}{2}\right].
+\end{align*}
+Both oriented bond directions occur; on the infinite lattice the local gradient is defined by incident bonds, without assuming finite total background energy.
+
+\begin{samepage}
+For $G_x=\sum_d w_d(W_x-W_{x+d})$ and $H_x=\sum_d w_d(\chi_x-\chi_{x+d})$, the native accelerations are
+\begin{align*}
+\ddot\Psi_x&=-(\rho_\Psi+\rho_\chi)\Psi_x-\frac{2}{361}G_x\times\overline{\chi_x},\\
+\ddot\chi_x&=-\left(\rho_\Psi+\frac{3(\rho_\chi-361)^5}{19^8}\right)\chi_x
+-\frac{2}{361}\overline{\Psi_x}\times G_x-2H_x.
+\end{align*}
+\end{samepage}
+The synchronous native update, given two adjacent layers, is $q_{n+1}=2q_n-q_{n-1}+h^2\ddot q_n$. This is the mathematical model fixed in the pinned C19Core \cite{core}, not a law inferred from experiment.
+
+In the planar sector select $i=x_3\in\Z$ and write $\Psi=(0,p_i,0)$ and $\chi=(a_i,0,0)$, with $p_i,a_i\in\C$. Define the weighted matter amplitude and the directed planar difference by
+\[
+ u_i=a_ip_i,\qquad Lf_i=12(2f_i-f_{i+1}-f_{i-1}),\qquad w(y)=\frac{3(y-361)^5}{19^8}.
+\]
+The face and edge weights contributing to each neighboring plane add to 6; the directed incidences in the action produce the factor 12. The exact matter and regulator gradients on this sector are
+\begin{align}
+ M_i(p,a)&=(|a_i|^2+|p_i|^2)p_i+\frac{\overline{a_i}}{361}Lu_i,\label{M}\\
+ C_i(p,a)&=(|p_i|^2+w(|a_i|^2))a_i+La_i+\frac{\overline{p_i}}{361}Lu_i.\label{C}
+\end{align}
+The reduction is invariant under the native update: both scalar variables advance by the centered formula with negative respective gradient and all other components stay zero. No runtime projection, external potential or held regulator is required to obtain (\ref{M})--(\ref{C}). The theorem \texttt{native\_planar\_variation} applies the canonical local variational step itself.
+
+\section{How the scalar strip row arises}
+Under a real scaling $p\mapsto\epsilon p$ of both matter input layers about zero matter, keep $a$ as the given regulator input. The exact gradient expansions are
+\begin{align*}
+ M_i(\epsilon p,a)&=\epsilon D_i(p,a)+\epsilon^3|p_i|^2p_i,\\
+ C_i(\epsilon p,a)&=C_i(0,a)+\epsilon^2 Q_i(p,a),\\
+ D_i(p,a)&=|a_i|^2p_i+\frac{\overline{a_i}}{361}Lu_i,\\
+ Q_i(p,a)&=|p_i|^2a_i+\frac{\overline{p_i}}{361}Lu_i.
+\end{align*}
+The first regulator derivative with respect to the probe is zero, but the quadratic response is not generally zero. The corresponding one-step matter remainder is exactly $-h^2\epsilon^3|p_i|^2p_i$ and the regulator correction is $-h^2\epsilon^2Q_i$. These are algebraic identities, not finite-time error estimates for a joined history.
+
+Suppose at site $i$ the real regulator amplitude $a_i=R\ne0$ and the linear matter gradient obeys $D_i=F p_i$. Here $F$ is the discrete squared-rate parameter: for a unit temporal phase $e^{i\vartheta}$, $F=2(1-\cos\vartheta)/h^2$. Substituting the actual weighted field into the row gives
+\begin{equation}
+ u_{i+1}+u_{i-1}=b(R,F)u_i,\qquad b(R,F)=2+\frac{361}{12}\left(1-\frac{F}{R^2}\right).
+ \label{row}
+\end{equation}
+For the full nonlinear matter gradient, the same identity holds with $F$ replaced in $b$ by $F-|p_i|^2$. This local identity retains both bond endpoints through $u=ap$; it is not obtained by treating the matter field as a wave on an arbitrary inserted continuum potential.
+
+A real scalar row with $-2<b<2$ has unit-modulus roots, while $b>2$ has positive real reciprocal roots, one growing and one decaying. Thus for nonzero exterior radius $R_{\ell}$ and interior radius $R_b$, the window
+\[
+ R_{\ell}^2<F<(1+48/361)R_{\ell}^2,\qquad F<R_b^2
+\]
+produces a propagating exterior band and an evanescent interior band. The theorem \texttt{separated\_live\_bands} constructs two separate exact homogeneous rotating zero-matter backgrounds, with radii 20 and 21 and step $h=1/19$, satisfying this window at $F=420$. It does not combine them into one inhomogeneous barrier; the two independently admitted backgrounds must not be treated as a common live history.
+
+\section{Exact scalar scattering with identical exterior leads}
+The following finite-strip result uses the real strip rows as specified inputs, whether or not a coupled native solution realizes them. Adopt an exterior root $z$ with $|z|=1$ and $\Im z>0$. For a bond $q=(u_{i+1},u_i)$ define
+\[
+ J(q)=\Im(\overline{u_i}u_{i+1}),\qquad B_b(q)=(u_i,bu_i-u_{i+1}).
+\]
+The scalar row implies this backward transfer across one plane. Direct expansion gives $J(B_bq)=J(q)$ for any real $b$. Begin on the outgoing side with the pair $(z,1)$, so $J=\Im z>0$. Applying $N$ real interior rows produces the incident-side pair $q_L$. Distinct unit roots $z,\overline z$ admit the unique decomposition
+\[
+ q_L=(Az+R_f\overline z,A+R_f),\quad
+ A=\frac{q_{L,1}-\overline z q_{L,2}}{z-\overline z},\quad
+ R_f=\frac{zq_{L,2}-q_{L,1}}{z-\overline z}.
+\]
+The same current is $(|A|^2-|R_f|^2)\Im z$. Current conservation gives $|A|^2=1+|R_f|^2\ge1$, so incident normalization is well defined. The transmitted/incident positive current ratio is
+\begin{equation}
+ T=\frac1{|A|^2},\qquad T+\frac{|R_f|^2}{|A|^2}=1,\qquad 0<T\le1.
+ \label{flux}
+\end{equation}
+This is a flux fraction, not an evanescent amplitude or a probability of detector registration. For a directed native bond of weight $w_d$, the exact matter-phase readout in this sector is $-\mathrm{flux}_{\mathrm{native}}=(w_d/361)J((u_{\mathrm{target}},u_{\mathrm{source}}))$ in the chosen orientation. The equality \texttt{directed\_flux\_eq} fixes both the sign and the weight, and \texttt{transmitted\_current\_fraction} establishes the normalized scalar ratio. Matching to the leads and the interior recurrence is checked independently by the scattering module.
+
+For $N$ identical rows $b$, define $S_0=0$, $S_1=1$, $S_{N+2}=bS_{N+1}-S_N$. The transfer entries and reflected coefficient are explicit:
+\begin{align*}
+ q_L={}&\bigl(S_{N+1}z+S_N(1-bz),\ S_{N+1}-S_Nz\bigr),\\
+ zq_{L,2}-q_{L,1}&=(b-2\Re z)S_Nz.
+\end{align*}
+Inserting this expression into (\ref{flux}) gives the exact discrete formula
+\begin{equation}
+ \boxed{T_N=\frac1{1+K S_N^2},\quad K=\frac{(b-2\Re z)^2}{4(\Im z)^2}.}
+ \label{transmission}
+\end{equation}
+For the evanescent case choose $b=r+s$, $r>1$, $s\ge0$, $rs=1$, $r-s>0$, and $2\Re z<b$. Then $K>0$ and $(r-s)S_N=r^N-s^N$. From $r^n\le S_{n+1}\le r^{n+1}/(r-s)$, the main certified result is, for every $n\ge0$,
+\begin{equation}
+ \boxed{\frac{r^{-2n}}{1+K(r/(r-s))^2}\ \le T_{n+1}\ \le \frac{r^{-2n}}{K}.}
+ \label{bounds}
+\end{equation}
+Thus the finite-width current is never zero and has the same exponential order in the upper and lower estimates. The shift $n+1$ is the width in planes. With $b=2\cosh g$, $g>0$, and $z=e^{i\theta}$, $\sin\theta>0$, one obtains the exact finite-grid hyperbolic identity
+\[
+ T_N=\left[1+\left(\frac{\cosh g-\cos\theta}{\sin\theta\sinh g}\right)^2\sinh^2(Ng)\right]^{-1}.
+\]
+This expression is not a continuum approximation. A fixed physical thickness under mesh refinement requires a separate scaling proof.
+
+For illustration, the exact one-plane theorem \texttt{one\_plane\_witness} sets $b=5/2$ and $z=i$ and obtains $T_1=16/41$. Here $r=2$, $s=1/2$ and $K=25/16$. Table~\ref{tab:example} evaluates (\ref{transmission}) by rational arithmetic at the same fixed coefficients, not by a simulation of the coupled fields.
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+Width $N$ & $S_N$ & Exact $T_N$ & Approximate $T_N$\\
+\midrule
+0 & $0$ & $1$ & 1.000000\\
+1 & $1$ & $16/41$ & 0.390244\\
+2 & $5/2$ & $64/689$ & 0.092888\\
+3 & $21/4$ & $256/11281$ & 0.022693\\
+4 & $85/8$ & $1024/181649$ & 0.005637\\
+5 & $341/16$ & $4096/2911121$ & 0.001407\\
+\bottomrule
+\end{tabular}
+\caption{Exact scalar examples for $b=5/2$ and $z=i$. The one-plane and general identities are formally proved; the displayed evaluations use their rational recurrence.}
+\label{tab:example}
+\end{table}
+
+\section{Variable strips and actual admitted profiles}
+Transfer through a finite ordered list of real rows preserves the same current, including the incident/reflected balance. Let the nonempty list have length $N$ with every row at least $r+s$, where $r>0$, $s\ge0$, $rs=1$, $2\le r+s$, $\Re z\le1$, $\Im z>0$ and $1-s\Re z>0$. The theorem \texttt{row\_transmission\_bound} proves
+\[
+ T_{\mathrm{rows}}\le\frac{4}{(1-s\Re z)^2}\,r^{-2N}.
+\]
+When $r>1$ this is an exponential upper estimate, without requiring constant interior coefficients. It does not supply a matching lower estimate for arbitrary variable rows.
+
+For an admitted full static harmonic profile satisfying (\ref{M})--(\ref{C}) with $M_i=Fp_i$ and $C_i=0$, suppose the regulator is real and nonzero at every interior plane. The exact coefficient is then $b(a_i,F-|p_i|^2)$. The theorem \texttt{actual\_profile\_transfer} shows that, given an outgoing pair $(\alpha z,\alpha)$ for $u$, the actual incident-side pair equals $\alpha$ times the ordered transfer of $(z,1)$ by those full nonlinear row coefficients. The multiplicative normalization applies to the readout only. Scaling an already nonzero nonlinear profile is not asserted to produce another solution. Existence of a profile or matching leads is still a hypothesis of this conditional identity.
+
+\section{The reciprocal obstruction to static barriers}
+A static axial regulator and a single temporal phase for matter require \emph{both} Euler rows:
+\begin{equation}
+ M_i(p,a)=Fp_i,\qquad C_i(p,a)=0\quad\text{for all }i\in\Z.
+ \label{harmonic}
+\end{equation}
+The theorem \texttt{harmonic\_step\_iff} shows this is equivalent to the corresponding native centered step for nonzero $h$ and the specified temporal phase relation. Solving only the matter row does not meet (\ref{harmonic}).
+
+First, consider five successive planes $i-2,\ldots,i+2$ with the common real nonzero regulator $R$, $F<R^2$, and $2|p_j|^2<F$ on the three middle planes. Eliminating the matter difference from the regulator row at a middle plane gives
+\[
+ |p_j|^2(F-|p_j|^2)=-R^2w(R^2).
+\]
+The left function is injective in the specified weak-density range, so all three middle matter magnitudes coincide. The nonlinear scalar coefficient at the center exceeds 2. If the central amplitude were nonzero, the matter row would demand a sum of neighboring weighted amplitudes with magnitude strictly greater than twice their common magnitude, contradicting the triangle inequality. Therefore $p_i=0$ (\texttt{no\_flat\_harmonic\_barrier}). This is a statement about an exact flat static plateau in a specified sector, not a prohibition on transient barriers.
+
+Second, suppose two profiles satisfy (\ref{harmonic}) at the same $F$, and the first has $a_j\ne0$ everywhere. Agreement of both fields on two adjacent planes fixes the next and previous neighboring planes. Indeed the matter row determines the missing weighted amplitude $a_{i+1}p_{i+1}$ through division by the known nonzero regulator; the regulator row then determines the missing $a_{i+1}$, and its nonvanishing permits recovery of $p_{i+1}$. Induction extends this equality in both directions, giving equality of the entire profiles (\texttt{harmonic\_unique}).
+
+The source constructs an explicit populated outgoing reference with $a_j=18$ and $p_j=A i_{\C}^{\,j}$, where $i_{\C}=\sqrt{-1}$ is the imaginary unit and
+\[
+ d=-\frac{w(18^2)}{1+24/361}>0,\quad A=\sqrt d,\quad F=(1+24/361)18^2+d.
+\]
+This is a nonzero harmonic reference satisfying both full reciprocal rows. If an admitted profile at that rate has a nonvanishing regulator everywhere and exactly matches this outgoing reference on two consecutive planes, then $a_j=18$ for every integer $j$ (\texttt{sharp\_lead\_obstruction}). It cannot be spliced to a different exact static barrier inside that sector. This obstruction does not address a merely asymptotic outgoing lead, a changing regulator, or solutions outside this planar sector.
+
+\section{Formal verification, contribution and open problem}
+The Lean formalization was accepted into LeanPool on December 27, 2026, by \href{https://github.com/LeanPool/lean-pool/pull/1665}{PR \#1665} at merge \href{https://github.com/LeanPool/lean-pool/tree/b3398b64a8042b00b918d91b5af19e2435284a25}{b3398b64a804...}. Its \href{https://github.com/LeanPool/lean-pool/blob/b3398b64a8042b00b918d91b5af19e2435284a25/LeanPool/projects/c19-tunneling.yaml}{verified project card} lists the three principal declarations in namespace \texttt{Tunneling}:
+\begin{itemize}
+\item \texttt{transmission\_pow\_bounds}: two-sided exponential bound (\ref{bounds});
+\item \texttt{row\_transmission\_bound}: variable-row exponential upper bound;
+\item \texttt{sharp\_lead\_obstruction}: nonvanishing static axial regulator fixed by two exact outgoing reference planes.
+\end{itemize}
+The owner modules provide the intervening identities and their hypotheses: \texttt{Native} and \texttt{Tangent} for the action reduction, \texttt{Transfer}, \texttt{Decay}, \texttt{MeasuredCurrent}, \texttt{Scattering}, \texttt{Hyperbolic} and \texttt{VariableStrip} for scalar scattering, and \texttt{ProfileTransfer}, \texttt{Background}, \texttt{Harmonic}, \texttt{Barrier}, \texttt{SpatialUniqueness} and \texttt{OutgoingLead} for the native profile constraints. The accepted immutable source is \href{https://github.com/gpartin/LeanTunnelingDerivation/tree/f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826}{f4425ea289a7...} \cite{source}. The public manifest pins Lean 4.36.0, C19Core c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. From the pinned owner repository, \texttt{lake exe cache get} followed by \texttt{python verify.py} compiles and audits production declarations against the standard Lean foundations. The current mathematical source agrees with the accepted source; the verification apparatus is not a numerical trajectory used as a proof step.
+
+Finite-difference transfer matrices and barrier scattering are standard mathematical techniques. The contribution is their checked relationship to a specified lattice action's weighted phase-current readout, together with explicit constraints imposed by the reciprocal field that would need to generate the barrier. The positive scalar result and the negative static result are complementary, not competing conclusions. A positive same-history witness for a freely evolving coupled barrier, or a justified weak-probe limit with controlled errors on such a history, remains the next mathematical goal. Material-clock calibration and a fixed-scale continuum limit remain open. Neither the observed universe, an electron's transmission probability, nor Born frequencies have been established by these theorems.
+
+\section*{Data availability, verification and disclosure}
+The pinned open Lean source and merged project card are the machine-checkable record. No empirical dataset is used. This manuscript was prepared with AI assistance from those proofs and documentation. G. D. Partin directed the research; AI assistance produced the formal proofs, verification and downstream port, as recorded in the project card. Research preprint, not a claim of journal peer review. Manuscript copyright 2026 Greg D. Partin; \href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{CC BY-NC-ND 4.0}. The Lean source retains its separate MIT license.
+\begin{thebibliography}{9}
+\bibitem{core} G. D. Partin, C19Core, pinned \href{https://github.com/gpartin/C19Core/tree/c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7}{c4cc12f3c6b4...} (2026).
+\bibitem{source} G. D. Partin, LeanTunnelingDerivation, \href{https://github.com/gpartin/LeanTunnelingDerivation/tree/f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826}{immutable formal source} (2026); \href{https://github.com/LeanPool/lean-pool/pull/1665}{LeanPool accepted PR \#1665}.
+\bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, CADE 28 (2021), \href{https://doi.org/10.1007/978-3-030-79876-5_37}{DOI}.
+\end{thebibliography}
+\end{document}
+

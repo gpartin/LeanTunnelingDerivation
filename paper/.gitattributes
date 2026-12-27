@@ -1,0 +1,2 @@
+# Preserve the exact deposited manuscript bytes across checkout platforms.
+C19Tunneling-paper.tex -text whitespace=-blank-at-eof,cr-at-eol

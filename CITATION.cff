@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use these Lean proofs or build on this research, please cite this repository and identify the exact release or commit used."
+title: "LeanTunnelingDerivation"
+type: software
+authors:
+  - family-names: "Partin"
+    given-names: "Greg D."
+    orcid: "https://orcid.org/0009-0004-0327-6528"
+repository-code: "https://github.com/gpartin/LeanTunnelingDerivation"
+license: MIT
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "discrete scattering"
+  - "tunneling"
+preferred-citation:
+  type: report
+  title: "Finite-Strip Transmission and a Static Barrier Obstruction from a Two-Field C19 Lattice Action"
+  authors:
+    - family-names: "Partin"
+      given-names: "Greg D."
+      orcid: "https://orcid.org/0009-0004-0327-6528"
+  year: 2026
+  version: "1.0"
+  doi: "10.5281/zenodo.25693843"
+  url: "https://doi.org/10.5281/zenodo.25693843"
