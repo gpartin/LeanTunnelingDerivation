@@ -23,17 +23,35 @@ The controlling framework and JSON lock have SHA-256 digests
 - LeanSchrodingerDerivation `b762a60ce032cb302d7a5471564e4baf21ba030a`
   provides the free spectral packet and historical potential identities. Those
   identities do not derive the live inhomogeneous recurrence.
+- LeanKleinGordonDerivation `b03e6290924fca37420e223d4c5e545bdf0be03c`,
+  [Localization](https://github.com/gpartin/LeanKleinGordonDerivation/tree/b03e6290924fca37420e223d4c5e545bdf0be03c/Localization),
+  provides rotating profile equations and spatial tail bounds. Its finite patch
+  uses the Combes–Thomas estimate formalized by Michel Hua. A tail bound on
+  that exterior does not supply a second propagating lead or a measured flux
+  through a finite strip. This project uses transfer recurrences to address
+  that separate question.
 
-## Required implications
+## Verified chain and remaining implication
 
-1. Derive the profile and transverse perturbation equations from the full
-   action. Keep reciprocal chi response and the bond endpoint weights.
-2. Establish a propagating exterior and an evanescent interior on a single
-   admissible family, including its interfaces. For a closed scalar channel,
-   derive exact finite-strip transfer and compare current at both ends.
-3. Combine these on the same native history or justified weak-probe limit.
-   A transmission coefficient is a ratio of matter-phase currents. A signed
-   mode coefficient and an internal material detector are separate readouts.
+1. `Native` derives both planar rows, including the factor 12 from the
+   directed C19 geometry. `Tangent` retains the full cubic matter remainder
+   and quadratic reciprocal regulator response for this probe-only launch.
+2. `Transfer`, `Decay`, `VariableStrip`, `MeasuredCurrent`, `Scattering` and
+   `Hyperbolic` prove the scalar transmission coefficient, bounds for equal
+   and variable rows, its exact directed phase-current interpretation, and
+   matching to the two leads. The hyperbolic form is a finite-grid identity.
+   `ProfileTransfer` applies the recurrence to the actual, possibly varying
+   row coefficients of any admitted native harmonic profile. Its normalization
+   scales the readout only.
+3. `Background` supplies distinct homogeneous bulk references with an allowed
+   and a forbidden band at the same matter frequency. `Harmonic`, `Barrier`,
+   `SpatialUniqueness` and `OutgoingLead` check the full reciprocal profile
+   constraints, the flat-plateau test, and the exact outgoing-lead obstruction.
+4. Open: exhibit a joined history, or a controlled weak-probe limit on an
+   independently derived barrier, with nonzero transmitted current. A wave
+   with asymptotic lead behavior is a different boundary problem from an
+   exact homogeneous shift on two planes. An internal material detection
+   theorem and a fixed-scale continuum limit also need independent bounds.
 
 The proof uses only the initial data and the unmodified native update. It does
 not use a numerical trajectory, inserted potential, held chi, artificial
