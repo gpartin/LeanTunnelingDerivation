@@ -87,8 +87,8 @@ def stripPoly (b : ℝ) : ℕ → ℝ
 
 theorem through_entries (b : ℝ) (z : ℂ) (n : ℕ) :
     through b z n =
-      (((stripPoly b (n+1) : ℝ) : ℂ) * z + (stripPoly b n : ℂ) * (1 - (b : ℂ)*z),
-        (stripPoly b (n+1) : ℂ) - (stripPoly b n : ℂ)*z) := by
+      (((stripPoly b (n + 1) : ℝ) : ℂ) * z + (stripPoly b n : ℂ) * (1 - (b : ℂ) * z),
+        (stripPoly b (n + 1) : ℂ) - (stripPoly b n : ℂ) * z) := by
   induction n with
   | zero => simp [through, stripPoly]
   | succ n ih =>
@@ -97,7 +97,7 @@ theorem through_entries (b : ℝ) (z : ℂ) (n : ℕ) :
       apply Prod.ext <;> dsimp only <;> ring
 
 theorem trace_of_unit {z : ℂ} (hz : normSq z = 1) :
-    z*z + 1 = (2 * (z.re : ℂ)) * z := by
+    z * z + 1 = (2 * (z.re : ℂ)) * z := by
   apply Complex.ext
   · simp [Complex.mul_re, Complex.mul_im]
     simp only [normSq_apply] at hz
@@ -107,11 +107,11 @@ theorem trace_of_unit {z : ℂ} (hz : normSq z = 1) :
 
 theorem reflected_numerator {z : ℂ} (hz : normSq z = 1) (b : ℝ) (n : ℕ) :
     z * (through b z n).2 - (through b z n).1 =
-      ((b - 2*z.re : ℝ) : ℂ) * (stripPoly b n : ℂ) * z := by
+      ((b - 2 * z.re : ℝ) : ℂ) * (stripPoly b n : ℂ) * z := by
   rw [through_entries]
   simp only [ofReal_sub, ofReal_mul, ofReal_ofNat]
   calc
-    _ = (stripPoly b n : ℂ) * ((b : ℂ)*z - (z*z + 1)) := by ring
+    _ = (stripPoly b n : ℂ) * ((b : ℂ) * z - (z * z + 1)) := by ring
     _ = _ := by rw [trace_of_unit hz]; ring
 
 /-- The dimensionless ratio of transmitted to incident currents. -/
@@ -127,7 +127,7 @@ theorem transmission_positive {z : ℂ} (hz : 0 < z.im) (b : ℝ) (n : ℕ) :
 theorem transmission_formula {z : ℂ} (hz : 0 < z.im) (hUnit : normSq z = 1)
     (b : ℝ) (n : ℕ) :
     transmission b z n =
-      1 / (1 + (b - 2*z.re)^2 * (stripPoly b n)^2 / (4 * z.im^2)) := by
+      1 / (1 + (b - 2 * z.re)^2 * (stripPoly b n)^2 / (4 * z.im^2)) := by
   unfold transmission
   rw [flux_balance hz]
   simp only [reflected, reflected_numerator hUnit, Complex.normSq_div, Complex.normSq_mul,

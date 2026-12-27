@@ -18,7 +18,7 @@ open scoped ComplexConjugate BigOperators
 abbrev Profile := ℤ → ℂ
 
 /-- Positive C19 difference on the planar quotient, including both directed incidences. -/
-def lineLap (u : Profile) (i : ℤ) : ℂ := 12 * (2*u i - u (i+1) - u (i-1))
+def lineLap (u : Profile) (i : ℤ) : ℂ := 12 * (2 * u i - u (i + 1) - u (i - 1))
 
 theorem plane_laplacian (u : Profile) (i : CubicSite) :
     scalarC19Laplacian infiniteGeometry (fun x => u (x 2)) i = lineLap u (i 2) / 2 := by
@@ -32,7 +32,7 @@ def planarState (p a : Profile) : Field :=
 
 def weighted (p a : Profile) : Profile := fun i => a i * p i
 
-def wellSlope (u : ℝ) : ℝ := 3*(u-361)^5 / 19^8
+def wellSlope (u : ℝ) : ℝ := 3 * (u - 361)^5 / 19^8
 
 def matterGrad (p a : Profile) (i : ℤ) : ℂ :=
   ((Complex.normSq (a i) + Complex.normSq (p i) : ℝ) : ℂ) * p i +
@@ -69,6 +69,7 @@ theorem matter_gradient_planar (p a : Profile) (x : CubicSite) :
     gradP (planarState p a) x = ![0, matterGrad p a (x 2), 0] := by
   unfold gradP
   rw [area_difference_planar]
+  unfold matterGradient
   funext j
   fin_cases j <;>
     simp [planarState, adj, c3Add, c3ScaleReal,
@@ -81,6 +82,7 @@ theorem regulator_gradient_planar (p a : Profile) (x : CubicSite) :
   rw [area_difference_planar]
   change regulatorGradient _ _ _ (lap (fun y => ![a (y 2), 0, 0]) x) = _
   rw [regulator_difference_planar]
+  unfold regulatorGradient
   funext j
   fin_cases j <;>
     simp [planarState, adj, c3Add, c3ScaleReal, regulatorGrad, wellSlope, density,
@@ -88,7 +90,7 @@ theorem regulator_gradient_planar (p a : Profile) (x : CubicSite) :
   ring
 
 def step (h : ℝ) (old now force : Profile) : Profile :=
-  fun i => 2*now i - old i - (h : ℂ)^2 * force i
+  fun i => 2 * now i - old i - (h : ℂ)^2 * force i
 
 /-- No component projection is applied during evolution. -/
 theorem native_planar_step (h : ℝ) (p₀ p a₀ a : Profile) :

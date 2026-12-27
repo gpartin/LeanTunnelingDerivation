@@ -6,7 +6,7 @@ run_cmd do
   let env ← getEnv
   for i in [:env.header.moduleNames.size] do
     let mod := env.header.moduleNames[i]!
-    if mod == `LeanTunnelingDerivation || `LeanTunnelingDerivation.isPrefixOf mod then
+    if Name.isPrefixOf `LeanTunnelingDerivation mod then
       logInfo m!"TUNNELING_AUDITED_MODULE {mod}"
       for decl in env.header.moduleData[i]!.constNames do
         let some info := env.find? decl | throwError "Missing declaration {decl}"

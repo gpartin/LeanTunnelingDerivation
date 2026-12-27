@@ -14,11 +14,16 @@ def main() -> None:
     }
     lake = ["lake", *sys.argv[1:]]
     subprocess.run([*lake, "build", *sorted(modules)], cwd=root, check=True)
-    audit = subprocess.check_output(
+    result = subprocess.run(
         [*lake, "env", "lean", "-DwarningAsError=true", "Audit.lean"],
         cwd=root,
         encoding="utf-8",
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
     )
+    audit = result.stdout
+    print(audit, end="")
+    result.check_returncode()
     audited = {
         line.split()[-1]
         for line in audit.splitlines()
@@ -26,7 +31,6 @@ def main() -> None:
     }
     if audited != modules or "TUNNELING_ENVIRONMENT_AUDIT_PASS" not in audit:
         raise SystemExit(f"Incomplete declaration coverage: {sorted(modules ^ audited)}")
-    print(audit, end="")
 
 
 if __name__ == "__main__":

@@ -37,7 +37,7 @@ def backgroundGrad (a : Profile) (i : ℤ) : ℂ :=
 /-- Differentiation is about zero matter in this sector. The retained cubic
 term is exact on the declared perturbation, for any complex axial chi. -/
 theorem matter_scale (e : ℝ) (p a : Profile) (i : ℤ) :
-    matterGrad (scale e p) a i = (e : ℂ)*tangentGrad p a i +
+    matterGrad (scale e p) a i = (e : ℂ) * tangentGrad p a i +
       (e : ℂ)^3 * (Complex.normSq (p i) : ℂ) * p i := by
   unfold matterGrad tangentGrad
   rw [weighted_scale, lineLap_scale]
@@ -74,7 +74,7 @@ theorem unit_regulator_phase {z : ℂ} (hz : Complex.normSq z = 1) (p a : Profil
 theorem native_matter_response (h e : ℝ) (p₀ p a₀ a : Profile) (i : CubicSite) :
     (next h (planarState (scale e p₀) a₀) (planarState (scale e p) a)).psi i 1 =
       (e : ℂ) * step h p₀ p (tangentGrad p a) (i 2) -
-        (h : ℂ)^2*(e : ℂ)^3*(Complex.normSq (p (i 2)) : ℂ)*p (i 2) := by
+        (h : ℂ)^2 * (e : ℂ)^3 * (Complex.normSq (p (i 2)) : ℂ) * p (i 2) := by
   rw [native_planar_step]
   change step h (scale e p₀) (scale e p) (matterGrad (scale e p) a) (i 2) = _
   unfold step
@@ -84,7 +84,7 @@ theorem native_matter_response (h e : ℝ) (p₀ p a₀ a : Profile) (i : CubicS
 
 theorem native_regulator_response (h e : ℝ) (p₀ p a₀ a : Profile) (i : CubicSite) :
     (next h (planarState (scale e p₀) a₀) (planarState (scale e p) a)).chi i 0 =
-      step h a₀ a (backgroundGrad a) (i 2) - (h : ℂ)^2*(e : ℂ)^2*probeLoad p a (i 2) := by
+      step h a₀ a (backgroundGrad a) (i 2) - (h : ℂ)^2 * (e : ℂ)^2 * probeLoad p a (i 2) := by
   rw [native_planar_step]
   change step h a₀ a (regulatorGrad (scale e p) a) (i 2) = _
   unfold step

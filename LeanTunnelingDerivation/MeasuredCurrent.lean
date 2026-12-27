@@ -23,27 +23,27 @@ The displayed sign converts the native outward phase convention to the
 orientation used by the transfer matrix. -/
 theorem directed_flux_eq (p a : Profile) (bond : LeanDirac.Bond CubicSite) :
     -LeanGauge.Matter.flux (chargeState p a) bond =
-      bond.weight/361 *
+      bond.weight / 361 *
         current (weighted p a (bond.target 2), weighted p a (bond.source 2)) := by
   simp [LeanGauge.Matter.flux, LeanGauge.Matter.nativeArea, LeanGauge.Matter.cross,
     chargeState, planarState, weighted, current, LeanDirac.wedge, Fin.sum_univ_succ]
   ring
 
 theorem current_scale (c : ℂ) (q : Bond) :
-    current (c*q.1, c*q.2) = Complex.normSq c * current q := by
+    current (c * q.1, c * q.2) = Complex.normSq c * current q := by
   have h : star c * c = (Complex.normSq c : ℂ) := by
     change (starRingEnd ℂ) c * c = _
     rw [mul_comm, Complex.mul_conj]
   unfold current
   dsimp only
-  rw [star_mul, show (star q.2 * star c) * (c*q.1) =
-    (star c*c)*(star q.2*q.1) by ring, h]
+  rw [star_mul, show (star q.2 * star c) * (c * q.1) =
+    (star c * c) * (star q.2 * q.1) by ring, h]
   simp [Complex.mul_im]
 
 /-- Normalizing the incident amplitude to one gives precisely the fraction
 `transmission` of the incoming positive current, with a nonzero denominator. -/
 theorem transmitted_current_fraction {z : ℂ} (hz : 0 < z.im) (b : ℝ) (n : ℕ) :
-    current ((incoming z (through b z n))⁻¹*z, (incoming z (through b z n))⁻¹*1) / z.im =
+    current ((incoming z (through b z n))⁻¹ * z, (incoming z (through b z n))⁻¹ * 1) / z.im =
       transmission b z n := by
   change current ((incoming z (through b z n))⁻¹ * (z, (1 : ℂ)).1,
     (incoming z (through b z n))⁻¹ * (z, (1 : ℂ)).2) / z.im = _
