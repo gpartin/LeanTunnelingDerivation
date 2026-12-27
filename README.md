@@ -26,3 +26,5 @@ The public manifest pins Lean 4.36.0, C19Core
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The verifier compiles all owner
 modules and audits every production declaration against the standard Lean
 foundations.
+
+[Support independent mathematical research](https://emergentphysicslab.com/sponsor)
