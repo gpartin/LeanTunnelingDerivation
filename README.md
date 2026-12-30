@@ -32,9 +32,9 @@ lake exe cache get
 python verify.py
 ```
 
-The public manifest pins Lean 4.36.0, C19Core
-`c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7`, and Mathlib
-`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The verifier compiles all owner
+The public manifest pins Lean 4.37.0, C19Core
+`6e13055f085dd4d867eaabdab9ec70e44fb68b7c`, and Mathlib
+`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. The verifier compiles all owner
 modules and audits every production declaration against the standard Lean
 foundations.
 
