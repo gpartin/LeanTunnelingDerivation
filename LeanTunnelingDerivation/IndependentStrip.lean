@@ -20,27 +20,14 @@ open scoped ComplexConjugate
  polynomial at the scalar recurrence coefficient divided by two. This includes
  the zero-width case via the independently defined index −1 polynomial. -/
 theorem strip_chebyshev (b : ℝ) (n : ℕ) :
-    stripPoly b n = (U ℝ ((n : ℤ)-1)).eval (b/2) := by
-  induction n using Nat.twoStepInduction with
-  | zero => simp [stripPoly]
-  | one => norm_num [stripPoly]
-  | more n ih₀ ih₁ =>
-    rw [stripPoly, ih₀, ih₁]
-    rw [show ((n+2 : ℕ) : ℤ)-1 = (n : ℤ)-1+2 by omega, U_add_two]
-    rw [show ((n+1 : ℕ) : ℤ)-1 = (n : ℤ)-1+1 by omega]
-    simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_X]
-    rw [show (2 : ℝ[X]).eval (b/2) = 2 by norm_num]
-    ring
+    stripPoly b n = (U ℝ ((n : ℤ)-1)).eval (b/2) :=
+  Tunneling.strip_chebyshev b n
 
 /-- The independent Chebyshev hyperbolic identity gives the native strip
  growth formula, including zero width. -/
 theorem strip_sinh_from_chebyshev (g : ℝ) (n : ℕ) :
-    Real.sinh g * stripPoly (2 * Real.cosh g) n = Real.sinh ((n : ℝ) * g) := by
-  rw [strip_chebyshev, show 2 * Real.cosh g / 2 = Real.cosh g by ring]
-  have h := U_real_cosh g ((n : ℤ)-1)
-  have he : (((n : ℤ)-1 : ℤ) : ℝ)+1 = (n : ℝ) := by push_cast <;> ring
-  rw [he] at h
-  simpa only [mul_comm] using h
+    Real.sinh g * stripPoly (2 * Real.cosh g) n = Real.sinh ((n : ℝ) * g) :=
+  Tunneling.strip_sinh_scaled g n
 
 /-- The incoming-normalized native bond current quotient is computed using
  the independently evaluated Chebyshev polynomial, not a new transfer model. -/
@@ -61,14 +48,8 @@ theorem native_current_hyperbolic_from_chebyshev {g θ : ℝ}
       (leadPhase θ).im =
       1 / (1 + ((Real.cosh g - Real.cos θ) / (Real.sin θ * Real.sinh g))^2 *
         (Real.sinh ((n : ℝ)*g))^2) := by
-  rw [transmitted_current_fraction hθ, transmission_formula hθ (leadPhase_unit θ)]
-  change 1 / (1 + (2*Real.cosh g - 2*Real.cos θ)^2 * (stripPoly (2*Real.cosh g) n)^2 /
-    (4*Real.sin θ^2)) = _
-  rw [← strip_sinh_from_chebyshev]
-  have hn : Real.sinh g ≠ 0 := ne_of_gt (Real.sinh_pos_iff.mpr hg)
-  congr 2
-  field_simp [ne_of_gt hθ, hn]
-  ring
+  rw [transmitted_current_fraction hθ]
+  exact hyperbolic_transmission hg hθ n
 
 /-- The independent Jacobi difference expression has unit hopping and
  diagonal −b, so its zero-spectral-parameter recurrence is the native one. -/
