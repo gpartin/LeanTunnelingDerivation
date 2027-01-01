@@ -23,3 +23,10 @@ run_cmd do
 #print axioms Tunneling.row_transmission_bound
 #print axioms Tunneling.native_regulator_response
 #print axioms Tunneling.no_exact_lead_splice
+
+#print axioms Tunneling.IndependentStrip.transmission_chebyshev
+#print axioms Tunneling.IndependentStrip.native_current_hyperbolic_from_chebyshev
+#print axioms Tunneling.IndependentStrip.depth_jacobi_basis
+#print axioms Tunneling.IndependentStrip.native_current_from_jacobi
+#print axioms Tunneling.IndependentStrip.imported_pair_wronskian
+#print axioms Tunneling.IndependentStrip.imported_strip_witness

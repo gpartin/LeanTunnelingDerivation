@@ -1,3 +1,5 @@
 import LeanTunnelingDerivation.Hyperbolic
 import LeanTunnelingDerivation.OutgoingLead
 import LeanTunnelingDerivation.ProfileTransfer
+
+import LeanTunnelingDerivation.IndependentStrip
