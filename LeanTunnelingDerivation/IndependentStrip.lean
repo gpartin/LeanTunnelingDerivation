@@ -29,7 +29,8 @@ theorem strip_chebyshev (b : ℝ) (n : ℕ) :
     rw [show ((n+2 : ℕ) : ℤ)-1 = (n : ℤ)-1+2 by omega, U_add_two]
     rw [show ((n+1 : ℕ) : ℤ)-1 = (n : ℤ)-1+1 by omega]
     simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_X]
-    norm_num <;> ring
+    rw [show (2 : ℝ[X]).eval (b/2) = 2 by norm_num]
+    ring
 
 /-- The independent Chebyshev hyperbolic identity gives the native strip
  growth formula, including zero width. -/
