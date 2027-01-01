@@ -28,9 +28,8 @@ theorem strip_chebyshev (b : ℝ) (n : ℕ) :
     rw [stripPoly, ih₀, ih₁]
     rw [show ((n+2 : ℕ) : ℤ)-1 = (n : ℤ)-1+2 by omega, U_add_two]
     rw [show ((n+1 : ℕ) : ℤ)-1 = (n : ℤ)-1+1 by omega]
-    simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_natCast,
-      Polynomial.eval_X]
-    ring
+    simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_X]
+    norm_num <;> ring
 
 /-- The independent Chebyshev hyperbolic identity gives the native strip
  growth formula, including zero width. -/
@@ -38,8 +37,9 @@ theorem strip_sinh_from_chebyshev (g : ℝ) (n : ℕ) :
     Real.sinh g * stripPoly (2 * Real.cosh g) n = Real.sinh ((n : ℝ) * g) := by
   rw [strip_chebyshev, show 2 * Real.cosh g / 2 = Real.cosh g by ring]
   have h := U_real_cosh g ((n : ℤ)-1)
-  rw [show (n : ℤ)-1+1 = (n : ℤ) by omega] at h
-  simpa only [Int.cast_natCast, mul_comm] using h
+  have he : (((n : ℤ)-1 : ℤ) : ℝ)+1 = (n : ℝ) := by push_cast <;> ring
+  rw [he] at h
+  simpa only [mul_comm] using h
 
 /-- The incoming-normalized native bond current quotient is computed using
  the independently evaluated Chebyshev polynomial, not a new transfer model. -/
