@@ -14,6 +14,22 @@ still open.
 
 See [the derivation](DERIVATION.md) and [the red-team review](RED_TEAM.md).
 
+## Accepted independent comparison
+
+[LeanPool cleanup #1825](https://github.com/LeanPool/lean-pool/pull/1825) accepted the exact
+[finite scalar strip comparison](https://github.com/LeanPool/lean-pool/blob/174604ded865ba82bccac6dccf348b375d045255/LeanPool/C19Tunneling/IndependentStrip.lean).
+The incident-normalized native bond-current ratio follows the independently
+evaluated Chebyshev strip expression; outgoing depth values match the
+independent first/second-kind Jacobi basis and its boundary residual.
+The independent Green identity gives the conserved oriented native scalar
+bond current, with the explicit nonzero strip witness and transmission ratio
+16/41. The hyperbolic transmission formula in the native current convention
+is an existing result, not a separately new independent headline result.
+The imported pair Wronskian is retained as a supporting owner lemma, not an
+additional featured result of the accepted project card.
+A freely evolving coupled native barrier witness remains open. The accepted
+formalization is not physical or scientific peer-review validation.
+
 ## Research preprint
 
 [Finite-Strip Transmission and a Static Barrier Obstruction from a Two-Field C19 Lattice Action](paper/C19Tunneling-paper.pdf), Greg D. Partin (December 27, 2026; version 1.0).
